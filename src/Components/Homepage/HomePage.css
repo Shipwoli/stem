@@ -523,6 +523,7 @@ html {
   padding: 0.9rem 1.7rem;
   border-radius: var(--radius-sm);
   font-weight: 700;
+  text-decoration: none;
   position: relative;
   z-index: 1;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -534,27 +535,66 @@ html {
   color: var(--red-deep);
 }
 
-.camp-banner-visual {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  min-height: 200px;
+/* Robofest: Back to Basics 2026 — red/black palette matching the event poster,
+   overriding the default gold camp-banner gradient. */
+.robofest-banner {
+  background: linear-gradient(120deg, var(--red) 0%, var(--ink) 100%);
+  box-shadow: 0 24px 60px rgba(17, 17, 17, 0.28);
 }
 
-.camp-banner-icon-ring {
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-  border: 2px dashed rgba(255, 255, 255, 0.5);
+.robofest-name-accent {
+  color: #ff8b8f;
+}
+
+.robofest-tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.robofest-categories {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4.2rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.robofest-category-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+}
+
+.robofest-poster-link {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.robofest-poster-link:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.42);
+}
+
+.robofest-poster-img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 @media (max-width: 767px) {

@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { to: '/programs', label: 'Programs' },
   { to: '/products', label: 'Products' },
   { to: '/article-world-beater-2026', label: 'Article' },
+ { to: '/tent-placement-registration', label: 'Tent Placement Registration' },
 ];
 
 const Header = () => {

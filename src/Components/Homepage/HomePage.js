@@ -29,6 +29,7 @@ import kenia63 from './galleryItems/ken3.jpg';
 import kenia64 from './galleryItems/ken4.jpg';
 import kenia65 from './galleryItems/ken6.jpg';
 import kenia67 from './galleryItems/ken7.jpg';
+import robofestPoster from './assets/robofest-back-to-basics-2026-poster.jpg';
 
 
 const HomePage = () => {
@@ -167,6 +168,26 @@ const HomePage = () => {
     }
   ];
 
+  const robofest = {
+    name: 'Robofest: Back to Basics 2026',
+    tagline: 'Think big, build smart, and never stop creating.',
+    date: '21st November 2026',
+    isoDate: '2026-11-21',
+    venue: 'Woodland Star Tigoni',
+    cost: 'KES 5,000 per student',
+    registerUrl: 'https://forms.gle/op1bd9q7vFbrp6XF9',
+    categories: [
+      'Robot Exhibition',
+      'Robot Sumo Battles',
+      'Robot Parade',
+      'Drone Category',
+      'Line Following',
+      'Python',
+      'Scratch',
+      'C++'
+    ]
+  };
+
   const newsItems = [
     {
       video: 'T-PeDh3SCAo',
@@ -216,11 +237,11 @@ const HomePage = () => {
         <title>Stemtrix — Robotics, Coding, AI &amp; STEM Education Kenya | Ages 4–17</title>
         <meta
           name="description"
-          content="Kenya's leading robotics, coding and STEM education provider. Scratch coding, Python & C++ programming, robotics training, AI education, robotics kits, holiday camps, and school STEM programs for ages 4–17 in Nairobi."
+          content="Kenya's leading robotics, coding and STEM education provider. Join Robofest: Back to Basics 2026 on 21st November at Woodland Star Tigoni. Scratch coding, Python & C++ programming, robotics training, AI education, robotics kits, and school STEM programs for ages 4–17 in Nairobi."
         />
         <meta
           name="keywords"
-          content="Stemtrix, Stemtrix East Africa, robotics Kenya, robotics for kids Kenya, robotics classes Nairobi, robotics training Kenya, coding academy Kenya, coding for kids Kenya, Scratch programming, Python programming, C++ programming, HTML CSS, Web Development, Artificial Intelligence, AI for kids, Machine Learning, STEM education, STEAM education, STEM academy Kenya, engineering for kids, electronics for kids, computational thinking, robotics clubs, coding clubs, holiday robotics camp, holiday coding camp, after school robotics, school STEM programs, robotics competitions Kenya, Inspire Robotics Challenge, RobotChallenge, World Robot Olympiad, FIRST LEGO League, LEGO Education, LEGO WeDo 2.0, LEGO Spike Prime, EV3 Robotics, Arduino, Micro:bit, robotics kits, STEM kits, robotics academy, coding academy, AI education, Nairobi robotics, Kenya coding academy"
+          content="Stemtrix, Robofest Back to Basics 2026, Robofest Kenya, robot exhibition Kenya, robot sumo battles, drone category robotics, line following robotics, Stemtrix East Africa, robotics Kenya, robotics for kids Kenya, robotics classes Nairobi, robotics training Kenya, coding academy Kenya, coding for kids Kenya, Scratch programming, Python programming, C++ programming, HTML CSS, Web Development, Artificial Intelligence, AI for kids, Machine Learning, STEM education, STEAM education, STEM academy Kenya, engineering for kids, electronics for kids, computational thinking, robotics clubs, coding clubs, holiday robotics camp, holiday coding camp, after school robotics, school STEM programs, robotics competitions Kenya, Inspire Robotics Challenge, RobotChallenge, World Robot Olympiad, FIRST LEGO League, LEGO Education, LEGO WeDo 2.0, LEGO Spike Prime, EV3 Robotics, Arduino, Micro:bit, robotics kits, STEM kits, robotics academy, coding academy, AI education, Nairobi robotics, Kenya coding academy"
         />
         <meta name="author" content="Stemtrix" />
         <meta name="robots" content="index, follow" />
@@ -286,6 +307,31 @@ const HomePage = () => {
               description: program.text,
               provider: { "@type": "EducationalOrganization", name: "Stemtrix" }
             }))
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Event",
+            name: robofest.name,
+            startDate: robofest.isoDate,
+            eventStatus: "https://schema.org/EventScheduled",
+            eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+            description:
+              "A robotics, coding, and drone showcase for students — Robot Exhibition, Robot Sumo Battles, Robot Parade, Drone Category, Line Following, plus Python, Scratch, and C++ coding categories.",
+            location: {
+              "@type": "Place",
+              name: robofest.venue,
+              address: { "@type": "PostalAddress", addressLocality: "Tigoni", addressCountry: "KE" }
+            },
+            organizer: { "@type": "Organization", name: "Stemtrix", url: "https://www.stemtrix.co.ke/" },
+            offers: {
+              "@type": "Offer",
+              price: "5000",
+              priceCurrency: "KES",
+              availability: "https://schema.org/InStock",
+              url: robofest.registerUrl
+            }
           })}
         </script>
       </Helmet>
@@ -373,38 +419,62 @@ const HomePage = () => {
           </Container>
         </header>
 
-        {/* Holiday Robotics Camp — front-and-centre promo */}
+        {/* Robofest: Back to Basics 2026 — front-and-centre promo */}
         <section className="camp-section">
           <Container>
-            <div className="camp-banner">
+            <div className="camp-banner robofest-banner">
               <Row className="align-items-center">
-                <Col lg={8}>
+                <Col lg={7}>
                   <span className="camp-banner-badge">
-                    <FaCalendarAlt /> Booking Now
+                    <FaCalendarAlt /> Registration Open
                   </span>
-                  <h2 className="camp-banner-title">Holiday Robotics and Coding Camp is Here!</h2>
+                  <h2 className="camp-banner-title">
+                    <span className="robofest-name-accent">Robofest</span>: Back to Basics 2026
+                  </h2>
+                  <p className="robofest-tagline">&ldquo;{robofest.tagline}&rdquo;</p>
                   <p className="camp-banner-text">
-                    This holiday, your child will explore robotics and coding, including Python
-                    programming, by building and programming real robots at STEMTRIX — gaining
-                    hands-on STEM skills in a fun, safe, and inspiring environment.
+                    A robotics, coding, and drone showcase for students — build, battle, and
+                    parade your robots, race the line-following track, or take on our Python,
+                    Scratch, and C++ coding categories. Open to students at{' '}
+                    {robofest.cost.toLowerCase()}.
                   </p>
+
+                  <div className="robofest-categories">
+                    {robofest.categories.map((category) => (
+                      <span className="robofest-category-tag" key={category}>
+                        {category}
+                      </span>
+                    ))}
+                  </div>
+
                   <div className="camp-banner-details">
-                    <span className="camp-detail"><FaCalendarAlt /> This holiday season</span>
-                    <span className="camp-detail"><FaMapMarkerAlt /> Nairobi &amp; partner schools</span>
-                    <span className="camp-detail"><FaChild /> Ages 4–17</span>
+                    <span className="camp-detail"><FaCalendarAlt /> {robofest.date}</span>
+                    <span className="camp-detail"><FaMapMarkerAlt /> {robofest.venue}</span>
+                    <span className="camp-detail"><FaChild /> {robofest.cost}</span>
                   </div>
-                  <Link to="/Join-us">
-                    <Button className="cta-btn fw-bold">
-                      Register for Robotics &amp; Coding Camp <FaArrowRight className="ms-2" />
-                    </Button>
-                  </Link>
+                  <a
+                    href={robofest.registerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cta-btn fw-bold d-inline-flex align-items-center"
+                  >
+                    Register for Robofest 2026 <FaArrowRight className="ms-2" />
+                  </a>
                 </Col>
-                <Col lg={4} className="d-none d-lg-flex">
-                  <div className="camp-banner-visual">
-                    <div className="camp-banner-icon-ring">
-                      <FaUmbrellaBeach />
-                    </div>
-                  </div>
+                <Col lg={5} className="d-none d-lg-flex">
+                  <a
+                    href={robofest.registerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="robofest-poster-link"
+                    aria-label="View Robofest Back to Basics 2026 poster and register"
+                  >
+                    <img
+                      src={robofestPoster}
+                      alt="Robofest: Back to Basics 2026 poster — 21st November 2026 at Woodland Star Tigoni, categories include Robot Exhibition, Robot Sumo Battles, Robot Parade, Drone Category, Line Following, Python, Scratch, and C++"
+                      className="robofest-poster-img"
+                    />
+                  </a>
                 </Col>
               </Row>
             </div>

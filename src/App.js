@@ -16,6 +16,7 @@ import MobileRoboticsLab from "./Components/pages/Mobilerobotics";
 import RoboticsTournament from "./Components/pages/Tournament";
 import Services from "./Components/Services/Service";
 import Sign from "./Components/pages/SIgin/Sign";
+import TentPlacementRegistration from "./Components/pages/Tent/Tentplacementregistration";
 import WhatsAppButton from "./Components/pages/whatsapp"; // Import the WhatsAppButton component
 import 'bootstrap/dist/css/bootstrap.min.css'; // Import Bootstrap CSS
 import './App.css'; // Import the CSS file for styling
@@ -39,6 +40,8 @@ function App() {
         <Route path="/service" element={<Services />} />
         <Route path="/join-us" element={<Sign/>} />
         <Route path="/article-world-beater-2026" element={<ArticleWorldBeater2026 />} />
+
+        <Route path="/tent-placement-registration" element={<TentPlacementRegistration />} />
 
       </Routes>
       </main>
